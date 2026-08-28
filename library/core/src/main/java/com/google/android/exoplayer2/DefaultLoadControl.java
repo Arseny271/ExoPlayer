@@ -283,7 +283,7 @@ public class DefaultLoadControl implements LoadControl {
         DEFAULT_RETAIN_BACK_BUFFER_FROM_KEYFRAME);
   }
 
-  protected DefaultLoadControl(
+  public DefaultLoadControl(
       DefaultAllocator allocator,
       int minBufferMs,
       int maxBufferMs,

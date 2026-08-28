@@ -48,10 +48,12 @@ import com.google.android.exoplayer2.util.ConditionVariable;
 import com.google.android.exoplayer2.util.PriorityTaskManager;
 import com.google.android.exoplayer2.util.Size;
 import com.google.android.exoplayer2.video.VideoFrameMetadataListener;
+import com.google.android.exoplayer2.video.VideoListener;
 import com.google.android.exoplayer2.video.VideoSize;
 import com.google.android.exoplayer2.video.spherical.CameraMotionListener;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.List;
+import java.util.concurrent.Executor;
 
 /**
  * @deprecated Use {@link ExoPlayer} instead.
@@ -792,6 +794,11 @@ public class SimpleExoPlayer extends BasePlayer
   }
 
   @Override
+  public void setWorkerQueue(Executor dispatchQueue) {
+
+  }
+
+  @Override
   @Nullable
   public ExoPlaybackException getPlayerError() {
     blockUntilConstructorFinished();
@@ -1075,8 +1082,16 @@ public class SimpleExoPlayer extends BasePlayer
 
   @Override
   public void release() {
+    this.release(false);
+  }
+
+  public void release(boolean async) {
     blockUntilConstructorFinished();
-    player.release();
+//    if (async) {
+//      Utilities.globalQueue.postRunnable(() -> player.release());
+//    } else {
+      player.release();
+   // }
   }
 
   @Override
@@ -1310,5 +1325,16 @@ public class SimpleExoPlayer extends BasePlayer
     // The constructor may be executed on a background thread. Wait with accessing the player from
     // the app thread until the constructor finished executing.
     constructorFinished.blockUninterruptible();
+  }
+
+
+  @Override
+  public void addVideoListener(VideoListener listener) {
+    throw new RuntimeException("NotImplementedError");
+  }
+
+  @Override
+  public void removeVideoListener(VideoListener listener) {
+    throw new RuntimeException("NotImplementedError");
   }
 }
