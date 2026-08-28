@@ -39,7 +39,7 @@ import org.xmlpull.v1.XmlPullParserFactory;
  *     migration guide</a> for more details, including a script to help with the migration.
  */
 @Deprecated
-/* package */ final class XmpMotionPhotoDescriptionParser {
+public final class XmpMotionPhotoDescriptionParser {
 
   /**
    * Attempts to parse the specified XMP data describing the motion photo, returning the resulting
@@ -56,7 +56,7 @@ import org.xmlpull.v1.XmlPullParserFactory;
     try {
       return parseInternal(xmpString);
     } catch (XmlPullParserException | ParserException | NumberFormatException e) {
-      Log.w(TAG, "Ignoring unexpected XMP metadata");
+      Log.w(TAG, "Ignoring unexpected XMP metadata", e);
       return null;
     }
   }

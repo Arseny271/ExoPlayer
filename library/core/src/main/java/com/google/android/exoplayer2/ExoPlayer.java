@@ -69,6 +69,7 @@ import com.google.common.base.Function;
 import com.google.common.base.Supplier;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.List;
+import java.util.concurrent.Executor;
 
 /**
  * An extensible media player that plays {@link MediaSource}s. Instances can be obtained from {@link
@@ -163,7 +164,9 @@ import java.util.List;
 @Deprecated
 public interface ExoPlayer extends Player {
 
-  /**
+    void setWorkerQueue(Executor dispatchQueue);
+
+    /**
    * @deprecated Use {@link ExoPlayer}, as the {@link AudioComponent} methods are defined by that
    *     interface.
    */
@@ -1153,7 +1156,7 @@ public interface ExoPlayer extends Player {
       return new ExoPlayerImpl(/* builder= */ this, /* wrappingPlayer= */ null);
     }
 
-    /* package */ SimpleExoPlayer buildSimpleExoPlayer() {
+    public SimpleExoPlayer buildSimpleExoPlayer() {
       checkState(!buildCalled);
       buildCalled = true;
       return new SimpleExoPlayer(/* builder= */ this);
@@ -1741,4 +1744,12 @@ public interface ExoPlayer extends Player {
    * @see Player.Listener#onTracksChanged(Tracks)
    */
   boolean isTunnelingEnabled();
+
+
+  /*  */
+
+  void addVideoListener(com.google.android.exoplayer2.video.VideoListener listener);
+
+  void removeVideoListener(com.google.android.exoplayer2.video.VideoListener listener);
+
 }

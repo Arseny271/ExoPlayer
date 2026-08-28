@@ -735,7 +735,12 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer {
       @Nullable MediaCodecAdapter codec = getCodec();
       if (codec != null && !videoFrameProcessorManager.isEnabled()) {
         if (Util.SDK_INT >= 23 && displaySurface != null && !codecNeedsSetOutputSurfaceWorkaround) {
-          setOutputSurfaceV23(codec, displaySurface);
+          try {
+            setOutputSurfaceV23(codec, displaySurface);
+          } catch (Throwable e) {
+            e.printStackTrace();
+            throw new SurfaceNotValidException(e);
+          }
         } else {
           releaseCodec();
           maybeInitCodecOrBypass();
