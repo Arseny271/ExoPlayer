@@ -30,7 +30,7 @@ import java.util.List;
  *     migration guide</a> for more details, including a script to help with the migration.
  */
 @Deprecated
-/* package */ final class MotionPhotoDescription {
+public final class MotionPhotoDescription {
 
   /** Describes a media item in the motion photo. */
   public static final class ContainerItem {
